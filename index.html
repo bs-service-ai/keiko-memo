@@ -56,12 +56,14 @@ h1{white-space:nowrap;font:500 clamp(21px,6.2vw,30px)/1.15 "Kiwi Maru","Zen Maru
 .day{display:flex;flex-direction:column;align-items:center;border-right:1px solid var(--line);padding-right:12px}
 .day b{font:500 30px/1 "Kiwi Maru","Zen Maru Gothic",sans-serif;color:var(--sea)}
 .ttl{color:var(--pen)}
-#pad{color:var(--pen)}
 .day small{font-size:13px;color:var(--sub);white-space:nowrap;margin-top:4px}
 .main{display:block}
 .ttl{display:block;width:100%;height:auto;max-height:72px}
 .ttl path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .ttl text{font-family:"Kiwi Maru",sans-serif;fill:currentColor}
+.ttlx{display:block;font:500 21px/1.4 "Kiwi Maru","Zen Maru Gothic",sans-serif;color:var(--pen);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.dtitle .ttlx{font-size:27px;display:block}
+#ttl{width:100%;height:52px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:0 14px;font:500 19px "Kiwi Maru","Zen Maru Gothic",sans-serif;color:var(--pen)}
 .untitled{font:500 20px "Kiwi Maru","Zen Maru Gothic",sans-serif;color:var(--sub);padding:12px 0}
 .ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--sub);line-height:1.55;margin-top:2px}
 .ph{position:relative;width:58px;height:58px}
@@ -84,18 +86,7 @@ h1{white-space:nowrap;font:500 clamp(21px,6.2vw,30px)/1.15 "Kiwi Maru","Zen Maru
 .fld{margin:22px 0}
 .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub);margin:0 2px 8px;font-weight:500}
 input[type=datetime-local]{width:100%;height:48px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:0 14px;font-size:16px}
-.padbox{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.padbox::after{content:"";position:absolute;left:18px;right:18px;top:75%;border-top:1px dashed var(--sea);opacity:.35;pointer-events:none}
-#pad{display:block;width:100%;aspect-ratio:600/160;touch-action:none;position:relative;z-index:1}
-#padHint[hidden]{display:none}
-#padHint{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font:500 17px "Kiwi Maru","Zen Maru Gothic",sans-serif;pointer-events:none;padding:0 12px;text-align:center}
-.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.pen{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
-.pen span{background:var(--ink);border-radius:50%;display:block}
-.pen span{background:var(--pen)!important}
-.pen[aria-pressed=true]{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea);background:light-dark(#eef4fb,#18304d)}
 .chip{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--paper);font-size:15px}
-.tools .sp{flex:1}
 textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.7}
 #cnt.over{color:var(--acc)}
 #slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -194,7 +185,7 @@ textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line
   <div id="remind"></div>
   <div class="search">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <input id="q" type="search" placeholder="表題・本文・日付(2026-11)で検索" aria-label="検索">
+    <input id="q" type="search" placeholder="表題・本文・日付で検索" aria-label="検索">
   </div>
   <div id="items"></div>
 </main>
@@ -212,16 +203,8 @@ textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line
       <input type="datetime-local" id="dt">
     </div>
     <div class="fld">
-      <div class="lb"><span>表題(指で手書き)</span></div>
-      <div class="padbox"><canvas id="pad"></canvas><div id="padHint">ここに指で表題を書く</div></div>
-      <div class="tools">
-        <button class="pen" data-w="4" aria-label="細"><span style="width:5px;height:5px"></span></button>
-        <button class="pen" data-w="7" aria-label="中" aria-pressed="true"><span style="width:9px;height:9px"></span></button>
-        <button class="pen" data-w="11" aria-label="太"><span style="width:14px;height:14px"></span></button>
-        <span class="sp"></span>
-        <button class="chip" id="undo">1画戻す</button>
-        <button class="chip" id="clear">消去</button>
-      </div>
+      <label class="lb" for="ttl"><span>表題</span><span id="tcnt">0 / 30</span></label>
+      <input type="text" id="ttl" maxlength="30" placeholder="30文字まで" enterkeyhint="next">
     </div>
     <div class="fld">
       <label class="lb" for="body"><span>本文</span><span id="cnt">0 / 200</span></label>
@@ -258,7 +241,7 @@ textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line
     <h3>この端末の状態</h3>
     <div class="stat" id="stat"></div>
     <p style="margin-top:14px">データはこのスマホの中だけに保存され、外部には送られません。</p>
-    <p class="note">けいこのメモ帳 ver 1.0</p>
+    <p class="note">けいこのメモ帳 ver 1.1</p>
   </div>
 </section>
 
@@ -272,7 +255,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'')?u:'';
 const WD='日月火水木金土';
-let memos=[],db=null,cur=null,draft=null,pw=7,drawing=null;
+let memos=[],db=null,cur=null,draft=null;
 
 /* ---- 保存(端末内 IndexedDB) ---- */
 const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('keiko-memo',1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('memos',{keyPath:'id'});d.createObjectStore('meta')};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
@@ -297,13 +280,14 @@ function pathD(p){
   const l=p[p.length-1];return d+`L${N(l[0])} ${N(l[1])}`;
 }
 function titleSVG(m){
+  if(m.titleText)return `<span class="ttlx">${esc(m.titleText)}</span>`;
   if(m.strokes&&m.strokes.length)return `<svg class="ttl" viewBox="0 0 600 160" preserveAspectRatio="xMinYMid meet" role="img" aria-label="手書きの表題">${m.strokes.map(s=>`<path d="${pathD(s.p)}" stroke-width="${N(s.w)}"/>`).join('')}</svg>`;
   if(m.titleText){const fs=Math.min(84,560/[...m.titleText].length);return `<svg class="ttl" viewBox="0 0 600 160" preserveAspectRatio="xMinYMid meet" role="img" aria-label="${esc(m.titleText)}"><text x="6" y="${80+fs*.36}" font-size="${fs}">${esc(m.titleText)}</text></svg>`}
   return `<div class="untitled">無題</div>`;
 }
 
 /* ---- 画面切替(Androidの戻るボタンに対応) ---- */
-const render=id=>{for(const v of document.querySelectorAll('.view'))v.classList.toggle('on',v.id===id);$('#lightbox').classList.remove('on');$('#dlg').classList.remove('on');if(id==='edit')requestAnimationFrame(sizePad);if(id==='settings')renderStat();window.scrollTo(0,0)};
+const render=id=>{for(const v of document.querySelectorAll('.view'))v.classList.toggle('on',v.id===id);$('#lightbox').classList.remove('on');$('#dlg').classList.remove('on');if(id==='settings')renderStat();window.scrollTo(0,0)};
 const go=id=>{history.pushState({v:id},'');render(id)};
 addEventListener('popstate',e=>render(e.state&&e.state.v||null));
 history.replaceState({v:null},'');
@@ -362,14 +346,15 @@ $('#remove').addEventListener('click',()=>ask('このメモを削除しますか
 function openEdit(m){
   draft=m?{...m,strokes:m.strokes.map(s=>({w:s.w,p:s.p.slice()})),photos:m.photos.slice()}:{id:null,dt:nowLocal(),strokes:[],titleText:'',body:'',photos:[]};
   $('#etitle').textContent=m?'メモを編集':'新しいメモ';
-  $('#dt').value=draft.dt;$('#body').value=draft.body;cnt();renderSlots();go('edit');
+  $('#dt').value=draft.dt;$('#ttl').value=draft.titleText||'';$('#body').value=draft.body;cnt();tcnt();renderSlots();go('edit');
 }
 $('#add').addEventListener('click',()=>openEdit(null));
 $('#cancel').addEventListener('click',()=>history.back());
 $('#save').addEventListener('click',async()=>{
   draft.dt=$('#dt').value||nowLocal();draft.body=$('#body').value.slice(0,200);
+  draft.titleText=$('#ttl').value.trim().slice(0,30);
   if(!draft.strokes.length&&!draft.titleText&&!draft.body.trim()&&!draft.photos.length){toast('表題か本文を入れてください');return}
-  if(draft.strokes.length)draft.titleText='';
+  draft.titleText=$('#ttl').value.trim().slice(0,30);if(draft.titleText)draft.strokes=[];
   const isNew=!draft.id;
   if(isNew){draft.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);memos.push(draft)}
   else{const i=memos.findIndex(x=>x.id===draft.id);memos[i]=draft}
@@ -380,28 +365,9 @@ $('#save').addEventListener('click',async()=>{
 });
 const cnt=()=>{const n=[...$('#body').value].length;$('#cnt').textContent=n+' / 200';$('#cnt').classList.toggle('over',n>=200)};
 $('#body').addEventListener('input',cnt);
+const tcnt=()=>{$('#tcnt').textContent=[...$('#ttl').value].length+' / 30'};
+$('#ttl').addEventListener('input',tcnt);
 
-/* 手書きパッド(線はベクターで保存:軽く、拡大しても綺麗) */
-const cv=$('#pad'),cx=cv.getContext('2d');
-function sizePad(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);redraw()}
-function redraw(){
-  if(!draft)return;const k=cv.width/600;cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,600,160);
-  cx.strokeStyle=getComputedStyle(cv).color;cx.lineCap=cx.lineJoin='round';
-  for(const s of draft.strokes){const p=s.p;cx.lineWidth=s.w;cx.beginPath();cx.moveTo(p[0][0],p[0][1]);
-    if(p.length===1)cx.lineTo(p[0][0]+.1,p[0][1]);
-    else{for(let i=1;i<p.length-1;i++)cx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);const l=p[p.length-1];cx.lineTo(l[0],l[1])}
-    cx.stroke()}
-  const hint=$('#padHint');hint.hidden=draft.strokes.length>0;
-  hint.textContent=draft.titleText?`現在の表題「${draft.titleText}」― 書くと置き換わります`:'ここに指で表題を書く';
-}
-const pt=e=>{const r=cv.getBoundingClientRect();return[+((e.clientX-r.left)*600/r.width).toFixed(1),+((e.clientY-r.top)*160/r.height).toFixed(1)]};
-cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing={w:pw,p:[pt(e)]};draft.strokes.push(drawing);redraw()});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;const q=pt(e),l=drawing.p[drawing.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>1.5){drawing.p.push(q);redraw()}});
-['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>drawing=null));
-for(const b of document.querySelectorAll('.pen'))b.addEventListener('click',()=>{pw=+b.dataset.w;document.querySelectorAll('.pen').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('#undo').addEventListener('click',()=>{draft.strokes.pop();redraw()});
-$('#clear').addEventListener('click',()=>{draft.strokes=[];redraw()});
-const ro=new ResizeObserver(()=>{if($('#edit').classList.contains('on'))sizePad()});ro.observe(cv);
 
 /* 写真(長辺1400pxに縮小して保存) */
 function renderSlots(){

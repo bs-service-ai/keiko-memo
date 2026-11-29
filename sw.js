@@ -1,6 +1,6 @@
 // けいこのメモ帳 サービスワーカー(オフラインで動かすための仕組み)
 // アプリを更新したときは VERSION の数字を上げてください。
-const VERSION = 'keiko-memo-v1';
+const VERSION = 'keiko-memo-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'fonts/KiwiMaru-Medium.woff2', 'fonts/ZenMaruGothic-Medium.woff2', 'fonts/ZenMaruGothic-Bold.woff2',
